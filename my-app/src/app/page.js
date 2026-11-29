@@ -5,6 +5,12 @@ import Quiz from "@/components/organisms/Quiz";
 export default async function Home() {
   const eras = await getEras();
   const questions = await getQuestions();
+  // Zorgt ervoor dat niet alles tegelijk wordt meegegeven
+  const publicQuestions = questions.map((q) => ({
+    id: q.id,
+    question: q.question,
+    options: q.options.map(({ key, answer }) => ({ key, answer })),
+  }));
 
   return (
     <>
